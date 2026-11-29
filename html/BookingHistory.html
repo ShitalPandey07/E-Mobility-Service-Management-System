@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking History - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+
+    <style>
+        body { background: #f1f5f9; }
+        .hist-hero {
+            background: linear-gradient(135deg, #060b16 0%, #0f1b3d 55%, #1d4ed8 140%);
+            color: #fff; padding: 46px 0 90px; text-align: center; position: relative; overflow: hidden;
+        }
+        .hist-hero::before { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%;
+            background: rgba(59,130,246,0.16); top: -130px; right: -70px; }
+        .hist-hero .container { position: relative; z-index: 1; }
+        .hist-hero h2 { font-weight: 800; }
+        .hist-hero p { color: #bfd2f5; margin: 0; }
+
+        .hist-card {
+            background: #fff; border-radius: 18px; padding: 22px; margin-top: -60px; position: relative; z-index: 2;
+            box-shadow: 0 10px 30px rgba(15,23,42,0.10);
+        }
+        .hist-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        .hist-table th { color: #667085; font-size: 12px; text-transform: uppercase; letter-spacing: .5px;
+            padding: 0 12px 4px; border: 0; background: transparent; white-space: nowrap; }
+        .hist-table td { background: #f8fafc; padding: 14px 12px; border: 0; font-size: 14px; vertical-align: middle; }
+        .hist-table td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; color: #0f1b3d; }
+        .hist-table td:last-child { border-radius: 0 12px 12px 0; white-space: nowrap; }
+        .hist-table tr.row-msg td { text-align: center; border-radius: 12px; color: #667085; padding: 28px; }
+
+        .pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+        .pill-confirmed { background: #dcfce7; color: #166534; }
+        .pill-cancelled { background: #fee2e2; color: #991b1b; }
+        .pill-paid { background: #dcfce7; color: #166534; }
+        .pill-pending { background: #fef3c7; color: #92400e; }
+
+        .btn { border-radius: 999px; font-weight: 600; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link"
+                                href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#"
+                                id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+        <section class="hist-hero">
+            <div class="container">
+                <h2>📅 My Booking History</h2>
+                <p>See all your charging bookings, payments and cancellations in one place.</p>
+            </div>
+        </section>
+
+        <div class="container mb-5">
+          <div class="hist-card">
+            <div class="table-responsive">
+            <table class="hist-table">
+                <thead>
+                    <tr>
+                        <th>Station</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-table-body">
+                    <tr>
+                        <td colspan="6">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Stops station names from being treated as HTML
+        function escapeHTML(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function loadBookings() {
+            fetch('http://127.0.0.1:5000/api/my-bookings', { credentials: 'include' })
+                .then(function (response) { return response.json(); })
+                .then(function (bookings) {
+                    var tbody = document.getElementById('bookings-table-body');
+
+                    // If the user is not logged in, the server does not send a list
+                    if (!Array.isArray(bookings)) {
+                        tbody.innerHTML = '<tr class="row-msg"><td colspan="6">Please <a href="Login.html">log in</a> to see your bookings.</td></tr>';
+                        return;
+                    }
+
+                    if (bookings.length === 0) {
+                        tbody.innerHTML = '<tr class="row-msg"><td colspan="6">No bookings yet. <a href="Stations.html">Find a charging station</a> to make your first booking.</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = '';
+
+                    for (var i = 0; i < bookings.length; i++) {
+                        var b = bookings[i];
+
+                        // Payment column: Paid (green), Pending (orange) or "-" for cancelled bookings
+                        var paymentCell = '';
+                        if (b.status === 'Cancelled') {
+                            paymentCell = '<span class="text-muted">-</span>';
+                        } else if (b.payment_status === 'Paid') {
+                            paymentCell = '<span class="pill pill-paid">✔ Paid</span>';
+                        } else {
+                            paymentCell = '<span class="pill pill-pending">⏳ Pending</span>';
+                        }
+
+                        // Action column: Pay Now (only if payment pending) and Cancel (only if confirmed)
+                        var actionCell = '';
+                        if (b.status === 'Confirmed') {
+                            if (b.payment_status !== 'Paid') {
+                                actionCell += '<a href="Payment.html?booking_id=' + b.booking_id + '" class="btn btn-sm btn-primary me-2">Pay Now</a>';
+                            }
+                            actionCell += '<button class="btn btn-sm btn-outline-danger cancel-btn" data-id="' + b.booking_id + '">Cancel</button>';
+                        } else {
+                            actionCell = '<span class="text-muted">-</span>';
+                        }
+
+                        var statusClass = (b.status === 'Cancelled') ? 'pill-cancelled' : 'pill-confirmed';
+
+                        tbody.innerHTML +=
+                            '<tr>' +
+                            '<td>⚡ ' + escapeHTML(b.station_name) + '</td>' +
+                            '<td>' + b.booking_date + '</td>' +
+                            '<td>' + b.booking_time + '</td>' +
+                            '<td><span class="pill ' + statusClass + '">' + b.status + '</span></td>' +
+                            '<td>' + paymentCell + '</td>' +
+                            '<td>' + actionCell + '</td>' +
+                            '</tr>';
+                    }
+
+                    // Attach click event to all Cancel buttons
+                    var cancelButtons = document.querySelectorAll('.cancel-btn');
+                    for (var j = 0; j < cancelButtons.length; j++) {
+                        cancelButtons[j].addEventListener('click', function () {
+                            if (!confirm('Are you sure you want to cancel this booking?')) {
+                                return;
+                            }
+                            var bookingId = this.getAttribute('data-id');
+
+                            var formData = new FormData();
+                            formData.append('booking_id', bookingId);
+
+                            fetch('http://127.0.0.1:5000/cancel-booking', {
+                                method: 'POST',
+                                body: formData,
+                                credentials: 'include'
+                            })
+                                .then(function (response) { return response.text(); })
+                                .then(function (message) {
+                                    alert(message);
+                                    loadBookings();
+                                });
+                        });
+                    }
+                });
+        }
+
+        loadBookings();
+    </script>
+    
+
+    <script>
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+
+    <style>
+        /* Only colours and small effects are added. Layout and images stay the same. */
+        body { background: #f1f5f9; }
+
+        /* Banner: same photo, colourful overlay */
+        .about-banner {
+            background: linear-gradient(135deg, rgba(10,20,60,0.85), rgba(29,78,216,0.60)),
+                        url('images/about-ev.webp') !important;
+            background-size: cover !important; background-position: center !important;
+            border-bottom: 5px solid #f59e0b;
+        }
+        .about-banner .small-heading { color: #fbbf24 !important; font-weight: 800; letter-spacing: 2px; }
+        .about-banner h1 { font-weight: 800; text-shadow: 0 3px 12px rgba(0,0,0,0.45); }
+
+        /* Section headings with a coloured underline */
+        .about-main h2 { font-weight: 800; color: #0f1b3d; }
+        .about-main h2::after { content: ""; display: block; width: 70px; height: 5px; border-radius: 5px;
+            margin: 12px auto 0; background: linear-gradient(90deg, #2563eb, #f59e0b); }
+        .works-section h2 { color: #ffffff !important; }
+
+        /* Introduction */
+        .intro-section { background: #ffffff; border-bottom: 1px solid #e4e7ec; }
+
+        /* What We Provide: 4 different bright colours */
+        .provide-section { background: linear-gradient(180deg, #eef2ff, #e0f2fe) !important; }
+        .feature-box { border-radius: 18px !important; box-shadow: 0 10px 24px rgba(15,23,42,0.18);
+            transition: transform .25s; padding: 26px 18px !important; border-bottom: 6px solid rgba(0,0,0,0.25); }
+        .feature-box:hover { transform: translateY(-8px); }
+        .feature-box h5 { font-weight: 800; }
+        .feature-box p { color: #ffffff !important; opacity: .95; }
+        .feature-icon { box-shadow: 0 6px 16px rgba(0,0,0,0.25); border: 4px solid rgba(255,255,255,0.55); }
+        .fb-blue   { background: linear-gradient(135deg, #1d4ed8, #3b82f6) !important; }
+        .fb-green  { background: linear-gradient(135deg, #15803d, #22c55e) !important; }
+        .fb-orange { background: linear-gradient(135deg, #c2410c, #f59e0b) !important; }
+        .fb-purple { background: linear-gradient(135deg, #6d28d9, #a855f7) !important; }
+
+        /* Mission & Vision */
+        .section-image { border-radius: 20px !important; box-shadow: 0 18px 40px rgba(15,23,42,0.28);
+            border: 5px solid #ffffff; }
+        .mission-box { background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important;
+            border-left: 8px solid #1d4ed8 !important; border-radius: 14px !important;
+            box-shadow: 0 8px 20px rgba(29,78,216,0.18); }
+        .vision-box { background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+            border-left: 8px solid #15803d !important; border-radius: 14px !important;
+            box-shadow: 0 8px 20px rgba(21,128,61,0.18); }
+        .mission-box h4 { color: #1e3a8a; font-weight: 800; }
+        .vision-box h4 { color: #14532d; font-weight: 800; }
+        .mission-box p, .vision-box p { color: #1f2937 !important; }
+
+        /* How it works */
+        .works-section { background: linear-gradient(135deg, #060b16 0%, #0f1b3d 60%, #1e3a8a 130%) !important; }
+        .how-step { border-radius: 14px !important; font-weight: 600;
+            border-left: 8px solid #f59e0b; box-shadow: 0 6px 16px rgba(0,0,0,0.30);
+            transition: transform .2s; }
+        .how-step:hover { transform: translateX(8px); }
+        .step-no { background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+            box-shadow: 0 4px 10px rgba(37,99,235,0.5); width: 42px !important; height: 42px !important; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#" id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="about-main">
+
+        <!-- About Banner -->
+        <section class="about-banner" style="background: linear-gradient(rgba(16, 24, 40, 0.75), rgba(16, 24, 40, 0.75)), url('images/about-ev.webp'); background-size: cover; background-position: center; padding: 100px 0; color: #ffffff;">
+            <div class="container text-center">
+                <p class="small-heading">SMART ELECTRIC MOBILITY</p>
+                <h1 class="mb-0">About E-Mobility</h1>
+            </div>
+        </section>
+
+        <!-- About Introduction -->
+        <section class="py-5 intro-section">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h2 class="mb-4">About E-Mobility</h2>
+                        <p class="text-muted">
+                            E-Mobility Service Management System is a web application designed to make
+                            electric vehicle charging services easier and more convenient.
+                        </p>
+                        <p class="text-muted">
+                            The system allows EV users to find charging stations, check availability,
+                            select charging slots, make bookings and manage their booking history.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What We Provide -->
+        <section class="py-5 provide-section" style="background-color: #e9eef5;">
+            <div class="container">
+
+                <h2 class="text-center mb-2">What We Provide</h2>
+                <p class="text-center text-muted mb-5">
+                    Our system provides a simple platform for EV users to manage their charging requirements.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="h-100 p-3 text-center feature-box fb-blue" style="background-color: #2563eb; color: #ffffff; border-radius: 12px;">
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center feature-icon"
+                                 style="width: 70px; height: 70px; border-radius: 50%; background-color: #ffffff; font-size: 32px;">
+                                🔍
+                            </div>
+                            <h5 class="text-white">Charging Station Search</h5>
+                            <p class="small mb-0" style="color: #dbeafe;">
+                                Users can search and view available electric vehicle charging stations.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="h-100 p-3 text-center feature-box fb-green" style="background-color: #2563eb; color: #ffffff; border-radius: 12px;">
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center feature-icon"
+                                 style="width: 70px; height: 70px; border-radius: 50%; background-color: #ffffff; font-size: 32px;">
+                                🔌
+                            </div>
+                            <h5 class="text-white">Station Availability</h5>
+                            <p class="small mb-0" style="color: #dbeafe;">
+                                Users can check station information and available charging slots.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="h-100 p-3 text-center feature-box fb-orange" style="background-color: #2563eb; color: #ffffff; border-radius: 12px;">
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center feature-icon"
+                                 style="width: 70px; height: 70px; border-radius: 50%; background-color: #ffffff; font-size: 32px;">
+                                📅
+                            </div>
+                            <h5 class="text-white">Online Booking</h5>
+                            <p class="small mb-0" style="color: #dbeafe;">
+                                Users can select a suitable date and time and reserve a charging slot.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="h-100 p-3 text-center feature-box fb-purple" style="background-color: #2563eb; color: #ffffff; border-radius: 12px;">
+                            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center feature-icon"
+                                 style="width: 70px; height: 70px; border-radius: 50%; background-color: #ffffff; font-size: 32px;">
+                                📋
+                            </div>
+                            <h5 class="text-white">Booking Management</h5>
+                            <p class="small mb-0" style="color: #dbeafe;">
+                                Users can view their booking history and manage their bookings.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+
+                    <div class="col-lg-6">
+                        <img src="images/why-us.jpeg" class="img-fluid section-image" alt="Electric Vehicle Charging">
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="mb-4 p-4 mission-box" style="background-color: #dbeafe; border-left: 5px solid #2563eb; border-radius: 8px;">
+                            <h4 class="mb-3">Our Mission</h4>
+                            <p class="text-muted mb-0">
+                                Our mission is to provide an easy and organized charging management system
+                                for electric vehicle users and support the use of clean transportation.
+                            </p>
+                        </div>
+
+                        <div class="p-4 vision-box" style="background-color: #e2e8f0; border-left: 5px solid #172033; border-radius: 8px;">
+                            <h4 class="mb-3">Our Vision</h4>
+                            <p class="text-muted mb-0">
+                                Our vision is to create a convenient and reliable digital platform that
+                                connects EV users with charging stations and supports a cleaner future.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- How the System Works -->
+        <section class="py-5 works-section" style="background-color: #101828; color: #ffffff;">
+            <div class="container">
+                <h2 class="text-center mb-5">How E-Mobility Works</h2>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">1</div>
+                            <div>User creates an account.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">2</div>
+                            <div>User logs into the system.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">3</div>
+                            <div>User searches for a charging station.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">4</div>
+                            <div>User checks station availability.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">5</div>
+                            <div>User selects a charging slot.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">6</div>
+                            <div>User confirms the booking.</div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3 p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">7</div>
+                            <div>User completes the payment.</div>
+                        </div>
+                        <div class="d-flex align-items-center p-3 how-step" style="background-color: #ffffff; color: #172033; border-radius: 8px;">
+                            <div class="me-3 d-flex align-items-center justify-content-center step-no" style="width: 36px; height: 36px; border-radius: 50%; background-color: #2563eb; color: #ffffff; flex-shrink: 0; font-weight: bold;">8</div>
+                            <div>User can view the booking in booking history.</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function(response) { return response.text(); })
+            .then(function(text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function(event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function() { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+</html>

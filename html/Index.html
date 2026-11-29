@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Mobility Service Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
+    <!-- Extra colours and effects for the Home page. Layout and images are NOT changed. -->
+    <style>
+        body { background-color: #f1f5f9; }
+
+        /* ---------- Navbar ---------- */
+        .navbar { background: linear-gradient(90deg, #060b16, #101828 60%, #172554); border-bottom: 3px solid #2563eb; }
+        .signup-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0 !important; border-radius: 999px !important; }
+
+        /* ---------- Buttons ---------- */
+        .btn { border-radius: 999px; font-weight: 600; padding: 9px 22px; transition: transform .2s, box-shadow .2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0; box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
+        .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); box-shadow: 0 10px 22px rgba(37,99,235,0.45); }
+        .btn-outline-light { border-width: 2px; }
+
+        /* ---------- Common headings ---------- */
+        .section-heading h2::after, .why-section h2::after, .about-section h2::after, .cta-section h2::after {
+            content: ""; display: block; width: 70px; height: 5px; border-radius: 5px; margin-top: 12px;
+            background: linear-gradient(90deg, #2563eb, #f59e0b);
+        }
+        .section-heading h2::after, .cta-section h2::after { margin-left: auto; margin-right: auto; }
+        .section-label { background: #dbeafe; display: inline-block; padding: 5px 14px; border-radius: 999px; }
+
+        /* ---------- Hero ---------- */
+        .hero-section {
+            background: radial-gradient(circle at 80% 20%, rgba(59,130,246,0.35), transparent 45%),
+                        radial-gradient(circle at 10% 90%, rgba(245,158,11,0.18), transparent 40%),
+                        linear-gradient(135deg, #060b16, #101828 50%, #1e3a8a);
+            border-bottom: 5px solid #f59e0b;
+        }
+        .hero-section .small-heading { color: #fbbf24; }
+        .hero-section h1 span { color: #60a5fa; text-shadow: 0 0 24px rgba(96,165,250,0.55); }
+        .hero-image { box-shadow: 0 0 0 3px rgba(96,165,250,0.45), 0 24px 60px rgba(0,0,0,0.55); }
+        .hero-feature-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 14px; padding: 10px 4px; margin: 0 0 12px; backdrop-filter: blur(4px); }
+        .hero-feature-icon { font-size: 26px; }
+
+        /* ---------- Services: 4 different colours ---------- */
+        .services-section { background: linear-gradient(180deg, #f8fafc, #eef2ff); }
+        .service-card { border: 1px solid #e1e6ed; border-top: 6px solid #2563eb; border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(15,23,42,0.07); }
+        .service-card:hover { box-shadow: 0 18px 36px rgba(15,23,42,0.18); transform: translateY(-8px); }
+        .service-number { display: inline-block; width: 46px; height: 46px; line-height: 46px; text-align: center;
+            border-radius: 50%; color: #fff; background: #2563eb; font-size: 17px; box-shadow: 0 6px 14px rgba(37,99,235,0.4); }
+        .row > div:nth-child(2) > .service-card { border-top-color: #16a34a; }
+        .row > div:nth-child(2) > .service-card .service-number { background: #16a34a; box-shadow: 0 6px 14px rgba(22,163,74,0.4); }
+        .row > div:nth-child(2) > .service-card a { color: #16a34a; }
+        .row > div:nth-child(3) > .service-card { border-top-color: #f59e0b; }
+        .row > div:nth-child(3) > .service-card .service-number { background: #f59e0b; box-shadow: 0 6px 14px rgba(245,158,11,0.4); }
+        .row > div:nth-child(3) > .service-card a { color: #d97706; }
+        .row > div:nth-child(4) > .service-card { border-top-color: #7c3aed; }
+        .row > div:nth-child(4) > .service-card .service-number { background: #7c3aed; box-shadow: 0 6px 14px rgba(124,58,237,0.4); }
+        .row > div:nth-child(4) > .service-card a { color: #7c3aed; }
+        .service-card a:hover { text-decoration: underline; }
+
+        /* ---------- Why choose us ---------- */
+        .why-section { background: linear-gradient(135deg, #e0e7ff, #dbeafe 50%, #e0f2fe); }
+        .section-image { box-shadow: 0 20px 45px rgba(15,23,42,0.30); border: 5px solid #ffffff; border-radius: 20px; }
+        .why-point { background: #ffffff; border-radius: 0 14px 14px 0; padding: 12px 18px; margin-top: 16px;
+            box-shadow: 0 4px 14px rgba(15,23,42,0.07); transition: transform .2s; }
+        .why-point:hover { transform: translateX(6px); }
+        .why-point:nth-of-type(1) { border-left-color: #2563eb; }
+        .why-point:nth-of-type(2) { border-left-color: #16a34a; }
+        .why-point:nth-of-type(3) { border-left-color: #f59e0b; }
+        .why-point h3 { color: #0f1b3d; }
+
+        /* ---------- About ---------- */
+        .about-section { background: linear-gradient(180deg, #ffffff, #f8fafc); }
+        .about-section h2 { color: #0f1b3d; }
+
+        /* ---------- How it works ---------- */
+        .how-section { background: radial-gradient(circle at 85% 10%, rgba(59,130,246,0.25), transparent 40%),
+                        linear-gradient(135deg, #060b16, #0f1b3d 70%, #1e3a8a); }
+        .step-card { border: 1px solid rgba(255,255,255,0.15); border-top: 5px solid #3b82f6; border-radius: 16px;
+            background: rgba(255,255,255,0.06); transition: transform .25s, background .25s; }
+        .step-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.12); }
+        .step-card span { display: inline-block; width: 52px; height: 52px; line-height: 52px; text-align: center;
+            border-radius: 50%; color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed);
+            font-size: 20px; box-shadow: 0 6px 16px rgba(37,99,235,0.5); }
+        .row > div:nth-child(2) > .step-card { border-top-color: #22c55e; }
+        .row > div:nth-child(3) > .step-card { border-top-color: #f59e0b; }
+        .row > div:nth-child(4) > .step-card { border-top-color: #a855f7; }
+
+        /* ---------- Popular stations ---------- */
+        .stations-section { background: linear-gradient(180deg, #f1f5f9, #e8eefb); }
+        .station-card { border-radius: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.10); transition: transform .25s, box-shadow .25s;
+            border-bottom: 5px solid #2563eb; }
+        .station-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(15,23,42,0.22); }
+        .station-card img { transition: transform .5s; }
+        .station-card:hover img { transform: scale(1.06); }
+        .available { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .available::before { content: "● "; color: #16a34a; }
+
+        /* ---------- Statistics ---------- */
+        .stats-section { background: linear-gradient(135deg, #0b1220, #172554); border-top: 4px solid #f59e0b; border-bottom: 4px solid #2563eb; }
+        .stats-section .stat-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px; padding: 22px 10px; }
+        .stats-section .col-6:nth-child(1) h3 { color: #60a5fa; }
+        .stats-section .col-6:nth-child(2) h3 { color: #4ade80; }
+        .stats-section .col-6:nth-child(3) h3 { color: #fbbf24; }
+        .stats-section .col-6:nth-child(4) h3 { color: #c084fc; }
+
+        /* ---------- Map ---------- */
+        .map-section { background: #ffffff; }
+        .map-container { border: 5px solid #ffffff; border-radius: 20px; box-shadow: 0 0 0 2px #2563eb, 0 20px 45px rgba(15,23,42,0.25); }
+
+        /* ---------- Call to action ---------- */
+        .cta-section { background: radial-gradient(circle at 20% 20%, rgba(245,158,11,0.25), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(59,130,246,0.45), transparent 45%),
+                        linear-gradient(135deg, #060b16, #1e3a8a); }
+        .cta-section .section-label { background: rgba(255,255,255,0.15); color: #fbbf24 !important; }
+
+        /* ---------- Footer ---------- */
+        .footer { border-top: 5px solid #2563eb; }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER / NAVBAR
+    ========================== -->
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <div class="container">
+
+                <!-- Project Name -->
+
+                <a class="navbar-brand" href="Index.html">
+                    E-Mobility
+                </a>
+
+
+                <!-- Mobile Menu Button -->
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+
+                <!-- Navigation Links -->
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="Index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="About.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Stations.html">
+                                Charging Stations
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Booking.html">
+                                Booking
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                        <li class="nav-item" id="nav-login">
+                            <a class="nav-link" href="Login.html">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item" id="nav-signup">
+                            <a class="nav-link signup-btn" href="Register.html">
+                                Sign Up
+                            </a>
+                        </li>
+
+                        <li class="nav-item" id="nav-dashboard" style="display:none;">
+                            <a class="nav-link" href="Dashboard.html">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item" id="nav-logout" style="display:none;">
+                            <a class="nav-link" href="#" id="logout-link">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <!-- Hero Text -->
+
+                <div class="col-lg-6">
+
+                    <p class="small-heading">
+                        SMART ELECTRIC MOBILITY
+                    </p>
+
+                    <h1>
+                        Drive the Future.
+                        <span>Go Electric.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Find charging stations, check slot availability,
+                        book charging slots and manage your electric
+                        vehicle services in one convenient system.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="Stations.html" class="btn btn-primary me-2">
+                            Find Charging Station
+                        </a>
+
+                        <a href="Booking.html" class="btn btn-outline-light">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                    <div class="hero-features row mt-4">
+
+                        <div class="col-6 col-md-3 hero-feature-item">
+                            <span class="hero-feature-icon">⚡</span>
+                            <p>Fast Charging</p>
+                        </div>
+
+                        <div class="col-6 col-md-3 hero-feature-item">
+                            <span class="hero-feature-icon">✔</span>
+                            <p>Safe &amp; Reliable</p>
+                        </div>
+
+                        <div class="col-6 col-md-3 hero-feature-item">
+                            <span class="hero-feature-icon">🌍</span>
+                            <p>Sustainable Future</p>
+                        </div>
+
+                        <div class="col-6 col-md-3 hero-feature-item">
+                            <span class="hero-feature-icon">⚙</span>
+                            <p>Advanced Technology</p>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Existing Hero Image -->
+
+                <div class="col-lg-6">
+
+                    <img src="images/Hero.jpg" class="img-fluid hero-image" alt="Electric Vehicle Charging">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SERVICES SECTION
+    ========================== -->
+
+    <section class="services-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <p class="section-label">
+                    OUR SERVICES
+                </p>
+
+                <h2>
+                    Everything You Need for EV Charging
+                </h2>
+
+                <p>
+                    Simple tools to find stations, book charging slots
+                    and manage your EV charging activities.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- Service 1 -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="service-card">
+
+                        <div class="service-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Find Charging Station
+                        </h3>
+
+                        <p>
+                            Find nearby charging stations and check
+                            available charging facilities.
+                        </p>
+
+                        <a href="Stations.html">
+                            Find Station →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Service 2 -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="service-card">
+
+                        <div class="service-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Book Charging Slot
+                        </h3>
+
+                        <p>
+                            Select a charging station and reserve
+                            a suitable charging slot.
+                        </p>
+
+                        <a href="Booking.html">
+                            Book Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Service 3 -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="service-card">
+
+                        <div class="service-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Booking History
+                        </h3>
+
+                        <p>
+                            View your previous charging bookings
+                            and their details.
+                        </p>
+
+                        <a href="BookingHistory.html">
+                            View History →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Service 4 -->
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="service-card">
+
+                        <div class="service-number">
+                            04
+                        </div>
+
+                        <h3>
+                            Easy Payment
+                        </h3>
+
+                        <p>
+                            Manage your charging payment after
+                            completing your booking.
+                        </p>
+
+                        <a href="Payment.html">
+                            Payment →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         WHY CHOOSE US
+    ========================== -->
+
+    <section class="why-section">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <img src="images/why-us.jpeg" class="img-fluid section-image" alt="Electric Vehicle Charging">
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <p class="section-label">
+                        WHY CHOOSE US
+                    </p>
+
+                    <h2>
+                        A Simpler Way to Manage EV Charging
+                    </h2>
+
+                    <p>
+                        Our E-Mobility Service Management System
+                        brings important EV charging services together
+                        in one simple platform.
+                    </p>
+
+
+                    <div class="why-point">
+
+                        <h3>
+                            Easy Station Search
+                        </h3>
+
+                        <p>
+                            Quickly find charging stations according
+                            to your requirements.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-point">
+
+                        <h3>
+                            Simple Booking
+                        </h3>
+
+                        <p>
+                            Select a station, choose an available slot
+                            and make your booking easily.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-point">
+
+                        <h3>
+                            Convenient Management
+                        </h3>
+
+                        <p>
+                            Manage bookings, payments and booking
+                            history from one system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================== -->
+
+    <section class="about-section">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <p class="section-label">
+                        ABOUT E-MOBILITY
+                    </p>
+
+                    <h2>
+                        Making Electric Vehicle Charging Easier
+                    </h2>
+
+                    <p>
+                        E-Mobility Service Management System is designed
+                        to make electric vehicle charging easier and more
+                        convenient for users.
+                    </p>
+
+                    <p>
+                        Users can find charging stations, check station
+                        details, book charging slots and manage their
+                        bookings through one system.
+                    </p>
+
+                    <a href="About.html" class="btn btn-primary">
+                        Learn More
+                    </a>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <img src="images/about-ev.webp" class="img-fluid section-image" alt="Electric Vehicle">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         HOW IT WORKS
+    ========================== -->
+
+    <section class="how-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <p class="section-label">
+                    HOW IT WORKS
+                </p>
+
+                <h2>
+                    Charge in Four Simple Steps
+                </h2>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="step-card">
+
+                        <span>01</span>
+
+                        <h3>
+                            Find a Station
+                        </h3>
+
+                        <p>
+                            Search for a nearby charging station.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="step-card">
+
+                        <span>02</span>
+
+                        <h3>
+                            Select a Slot
+                        </h3>
+
+                        <p>
+                            Check station details and slot availability.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="step-card">
+
+                        <span>03</span>
+
+                        <h3>
+                            Book Your Slot
+                        </h3>
+
+                        <p>
+                            Select your preferred date and time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="step-card">
+
+                        <span>04</span>
+
+                        <h3>
+                            Start Charging
+                        </h3>
+
+                        <p>
+                            Visit the station at your booked time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         POPULAR CHARGING STATIONS
+    ========================== -->
+
+    <section class="stations-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <p class="section-label">
+                    CHARGING NETWORK
+                </p>
+
+                <h2>
+                    Popular Charging Stations
+                </h2>
+
+                <p>
+                    Choose a convenient charging station for your journey.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- City Center Station -->
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="station-card">
+
+                        <img src="images/station-1.jpg" alt="City Center EV Charging Station">
+
+                        <div class="station-info">
+
+                            <span class="available">
+                                Available
+                            </span>
+
+                            <h3>
+                                City Center Charging Station
+                            </h3>
+
+                            <p>
+                                Fast and convenient EV charging facility
+                                located in the city center.
+                            </p>
+
+                            <a href="StationDetail.html?id=1" class="btn btn-primary">
+                                View Station
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Highway Station -->
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="station-card">
+
+                        <img src="images/station-2.jpg" alt="Highway EV Charging Station">
+
+                        <div class="station-info">
+
+                            <span class="available">
+                                Available
+                            </span>
+
+                            <h3>
+                                Highway Charging Station
+                            </h3>
+
+                            <p>
+                                Convenient EV charging facility for
+                                long-distance journeys.
+                            </p>
+
+                            <a href="StationDetail.html?id=2" class="btn btn-primary">
+                                View Station
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Green Park Station -->
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="station-card">
+
+                        <img src="images/station-3.jpg" alt="EV Charging Station Parking">
+
+                        <div class="station-info">
+
+                            <span class="available">
+                                Available
+                            </span>
+
+                            <h3>
+                                Green Park Charging Station
+                            </h3>
+
+                            <p>
+                                Easy access charging station for
+                                nearby electric vehicle users.
+                            </p>
+
+                            <a href="StationDetail.html?id=3" class="btn btn-primary">
+                                View Station
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="text-center mt-5">
+
+                <a href="Stations.html" class="btn btn-primary">
+                    View All Stations
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="stats-section">
+
+        <div class="container">
+
+            <div class="row text-center g-4">
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h3>500+</h3>
+
+                        <p>
+                            Charging Stations
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h3>1200+</h3>
+
+                        <p>
+                            Happy Users
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h3>25K+</h3>
+
+                        <p>
+                            Charges Completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <h3>100%</h3>
+
+                        <p>
+                            Green Energy
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         MAP SECTION
+    ========================== -->
+
+    <section class="map-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <p class="section-label">
+                    FIND US
+                </p>
+
+                <h2>
+                    Find a Charging Station
+                </h2>
+
+                <p>
+                    Locate a convenient charging station and plan
+                    your EV charging journey.
+                </p>
+
+            </div>
+
+
+            <div class="map-container">
+                <div id="stations-map" style="height: 400px;"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FINAL CTA
+    ========================== -->
+
+    <section class="cta-section">
+
+        <div class="container text-center">
+
+            <p class="section-label">
+                GET STARTED
+            </p>
+
+            <h2>
+                Ready to Charge?
+            </h2>
+
+            <p>
+                Find a nearby charging station and book
+                your charging slot today.
+            </p>
+
+
+            <a href="Booking.html" class="btn btn-primary me-2">
+                Book a Charging Slot
+            </a>
+
+            <a href="Stations.html" class="btn btn-outline-light">
+                Find a Station
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+
+                <div class="col-md-4">
+
+                    <h3>
+                        E-Mobility
+                    </h3>
+
+                    <p>
+                        E-Mobility Service Management System
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <h4>
+                        Quick Links
+                    </h4>
+
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+
+                </div>
+
+
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                    <a href="AdminLogin.html" style="font-size: 13px; color: #667085;">Admin Login</a>
+                </div>
+
+            </div>
+
+
+            <hr>
+
+            <p class="copyright">
+                © 2026 E-Mobility Service Management System.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Leaflet (OpenStreetMap) map library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Set up the map, centered on Mumbai region where our stations are
+        var map = L.map('stations-map').setView([19.2, 72.9], 9);
+
+        // Add OpenStreetMap tiles (the actual map images)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Fetch real stations from the database and place a marker for each one
+        // that has latitude and longitude saved
+        fetch('http://127.0.0.1:5000/api/stations')
+            .then(function (response) { return response.json(); })
+            .then(function (stations) {
+                for (var i = 0; i < stations.length; i++) {
+                    var station = stations[i];
+
+                    if (station.latitude !== null && station.longitude !== null) {
+                        L.marker([station.latitude, station.longitude]).addTo(map)
+                            .bindPopup('<strong>' + station.station_name + '</strong><br>' + station.location);
+                    }
+                }
+            })
+            .catch(function () {
+                document.getElementById('stations-map').insertAdjacentHTML('afterend',
+                    '<p class="text-center text-danger mt-2">Could not load stations on the map. Is Flask running?</p>');
+            });
+    </script>
+
+    <script>
+        // Show Login/Sign Up or Dashboard/Logout in the navbar
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

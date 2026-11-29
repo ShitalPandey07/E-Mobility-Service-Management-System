@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <style>
+        /* Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, #060b16 0%, #0f1b3d 50%, #1d4ed8 120%);
+            color: #ffffff;
+            padding: 80px 0 110px;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-hero::before, .contact-hero::after {
+            content: ""; position: absolute; border-radius: 50%;
+            background: rgba(59, 130, 246, 0.18);
+        }
+        .contact-hero::before { width: 320px; height: 320px; top: -120px; right: -80px; }
+        .contact-hero::after { width: 200px; height: 200px; bottom: -90px; left: -60px; }
+        .contact-hero .container { position: relative; z-index: 1; }
+        .contact-hero h1 { font-weight: 800; font-size: 3rem; }
+        .contact-hero p.lead-text { color: #cbd5e1; max-width: 560px; margin: 0 auto; }
+
+        /* Info cards overlap the hero */
+        .info-section { margin-top: -70px; position: relative; z-index: 2; padding-bottom: 20px; }
+        .info-card {
+            border: 0 !important; border-radius: 18px !important;
+            box-shadow: 0 10px 30px rgba(16, 24, 40, 0.12) !important;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .info-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(37, 99, 235, 0.22) !important; }
+        .info-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            font-size: 28px; box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+        }
+        .info-card h5 { font-weight: 700; }
+
+        /* Form section: dark info panel + form */
+        .talk-panel {
+            background: linear-gradient(160deg, #0b1220 0%, #172554 70%, #1d4ed8 140%);
+            color: #ffffff; border-radius: 18px 0 0 18px; padding: 40px 34px; height: 100%;
+        }
+        .talk-panel h3 { font-weight: 800; margin-bottom: 14px; }
+        .talk-panel p { color: #cbd5e1; }
+        .talk-panel .talk-item { display: flex; align-items: center; gap: 12px; margin-top: 18px; color: #e2e8f0; }
+        .talk-panel .talk-item span.dot {
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.12);
+            display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+        }
+        .form-panel { background: #ffffff; border-radius: 0 18px 18px 0; padding: 40px 34px; height: 100%; }
+        .talk-wrap { box-shadow: 0 14px 40px rgba(16, 24, 40, 0.14); border-radius: 18px; }
+        @media (max-width: 991px) {
+            .talk-panel { border-radius: 18px 18px 0 0; }
+            .form-panel { border-radius: 0 0 18px 18px; }
+        }
+        .form-panel .form-control { border-radius: 10px; padding: 11px 14px; background: #f8fafc; border: 1px solid #e2e8f0; }
+        .form-panel .form-control:focus { background: #ffffff; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+        .form-panel .form-label { font-weight: 600; font-size: 14px; color: #344054; }
+        .form-panel .btn-primary { border-radius: 12px; padding: 12px; font-weight: 700; }
+        .form-panel .btn-outline-secondary { border-radius: 12px; padding: 10px; }
+
+        /* Map */
+        .map-container iframe { border-radius: 18px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.15); }
+
+        /* FAQ */
+        .accordion-item { border: 0 !important; border-radius: 14px !important; margin-bottom: 12px; overflow: hidden;
+            box-shadow: 0 4px 16px rgba(16, 24, 40, 0.08); }
+        .accordion-button { font-weight: 600; padding: 18px 22px; }
+        .accordion-button:not(.collapsed) { background: #eaf1ff; color: #1d4ed8; box-shadow: none; }
+        .accordion-button:focus { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+        .section-title { font-weight: 800; }
+        .section-title::after {
+            content: ""; display: block; width: 60px; height: 4px; border-radius: 4px;
+            background: #2563eb; margin: 10px auto 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#" id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Page Heading -->
+        <section class="contact-hero">
+            <div class="container text-center">
+                <p class="small-heading">GET IN TOUCH</p>
+                <h1 class="mb-3">Contact Us</h1>
+                <p class="lead-text mb-0">
+                    Have a question or need help? Get in touch with the E-Mobility team.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="info-section">
+            <div class="container">
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card info-card h-100 p-3 text-center">
+                            <div class="info-icon mx-auto mb-3 d-flex align-items-center justify-content-center">📍</div>
+                            <h5>Address</h5>
+                            <p class="text-muted small mb-0">
+                                E-Mobility Service Center<br>
+                                Main City Road<br>
+                                Maharashtra, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card info-card h-100 p-3 text-center">
+                            <div class="info-icon mx-auto mb-3 d-flex align-items-center justify-content-center">📞</div>
+                            <h5>Phone</h5>
+                            <p class="text-muted small mb-0">+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card info-card h-100 p-3 text-center">
+                            <div class="info-icon mx-auto mb-3 d-flex align-items-center justify-content-center">✉️</div>
+                            <h5>Email</h5>
+                            <p class="text-muted small mb-0">info@emobility.com</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card info-card h-100 p-3 text-center">
+                            <div class="info-icon mx-auto mb-3 d-flex align-items-center justify-content-center">🕒</div>
+                            <h5>Working Hours</h5>
+                            <p class="text-muted small mb-0">
+                                Monday - Sunday<br>
+                                24 Hours
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="py-5 mt-4">
+            <div class="container">
+                <h2 class="text-center mb-5 section-title">Send Us a Message</h2>
+
+                <div class="row g-0 talk-wrap">
+
+                    <div class="col-lg-5">
+                        <div class="talk-panel">
+                            <h3>Let's talk ⚡</h3>
+                            <p>
+                                Questions about charging stations, bookings or payments?
+                                Send us a message and our team will get back to you.
+                            </p>
+                            <div class="talk-item"><span class="dot">📞</span> +91 98765 43210</div>
+                            <div class="talk-item"><span class="dot">✉️</span> info@emobility.com</div>
+                            <div class="talk-item"><span class="dot">📍</span> Maharashtra, India</div>
+                            <div class="talk-item"><span class="dot">🕒</span> Open 24 hours, 7 days</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="form-panel">
+
+                            <form id="contact-form">
+
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" id="name" maxlength="50" name="name" class="form-control"
+                                        placeholder="Enter your name" required>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="text" id="email" maxlength="100" name="email" class="form-control"
+                                            placeholder="Enter your email" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" id="phone" maxlength="10" name="phone" class="form-control"
+                                            placeholder="10 digit phone number">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" id="subject" maxlength="100" name="subject" class="form-control"
+                                        placeholder="Enter subject" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="message" maxlength="1000" name="message" rows="5" class="form-control"
+                                        placeholder="Write your message here" required></textarea>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">Send Message</button>
+                                    <button type="reset" class="btn btn-outline-secondary">Clear</button>
+                                </div>
+
+                            </form>
+
+                            <p id="contact-result" class="text-center mt-3 mb-0 fw-semibold"></p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="py-5" style="background-color: #f4f6f8;">
+            <div class="container">
+                <h2 class="text-center mb-2 section-title">Find Us</h2>
+                <p class="text-center text-muted mb-4">
+                    Our location will be displayed on the map below.
+                </p>
+
+                <div class="map-container">
+                    <iframe width="100%" height="350" style="border:0;" loading="lazy"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=72.80%2C19.00%2C72.90%2C19.10&layer=mapnik&marker=19.05%2C72.85">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 section-title">Frequently Asked Questions</h2>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+
+                        <div class="accordion" id="faqAccordion">
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq1">
+                                        How can I book a charging station?
+                                    </button>
+                                </h3>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Login to your account, select a charging station and choose an available
+                                        charging slot.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq2">
+                                        Can I cancel my booking?
+                                    </button>
+                                </h3>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Yes, upcoming bookings can be cancelled according to the booking rules.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq3">
+                                        How can I find nearby charging stations?
+                                    </button>
+                                </h3>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Go to the Charging Stations page and search for stations based on location.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq4">
+                                        How can I view my previous bookings?
+                                    </button>
+                                </h3>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-muted">
+                                        Login to your account and open the Booking History page.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="BookingHistory.html">Booking History</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        document.getElementById('contact-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var contactName = document.getElementById('name').value;
+            var namePattern = /^[A-Za-z\s]{2,}$/;
+            if (!namePattern.test(contactName)) {
+                alert('Name must contain only letters and spaces (at least 2 characters).');
+                return;
+            }
+
+            var contactEmail = document.getElementById('email').value;
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(contactEmail)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            var phone = document.querySelector('#contact-form [name="phone"]').value;
+            var phonePattern = /^[6-9][0-9]{9}$/;
+            if (phone && !phonePattern.test(phone)) {
+                alert('Phone number must be 10 digits and start with 6, 7, 8 or 9.');
+                return;
+            }
+
+            var contactMessage = document.getElementById('message').value;
+            if (contactMessage.trim().length < 10) {
+                alert('Message must be at least 10 characters long.');
+                return;
+            }
+
+            var formData = new FormData(this);
+
+            fetch('http://127.0.0.1:5000/submit-contact', {
+                method: 'POST',
+                body: formData
+            })
+                .then(function (response) { return response.text(); })
+                .then(function (message) {
+                    var resultText = document.getElementById('contact-result');
+                    resultText.textContent = message;
+                    if (message.indexOf('Thank you') !== -1) {
+                        resultText.className = 'text-center mt-3 mb-0 fw-semibold text-success';
+                        document.getElementById('contact-form').reset();
+                    } else {
+                        resultText.className = 'text-center mt-3 mb-0 fw-semibold text-danger';
+                    }
+                });
+        });
+    </script>
+
+    <script>
+        // Show Login/Sign Up or Dashboard/Logout in the navbar
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+
+    <style>
+        /* Colours and effects only. Layout of the admin panel is unchanged. */
+        body { background: #eef2f9; }
+        .navbar { background: linear-gradient(90deg, #060b16, #101828 60%, #172554); border-bottom: 3px solid #f59e0b; }
+        .navbar-brand { letter-spacing: .5px; }
+        #admin-welcome-nav { font-weight: 600; }
+
+        .admin-main h2 { font-weight: 800; color: #0f1b3d; padding-left: 14px; border-left: 8px solid #2563eb; }
+        .admin-main h4 { font-weight: 800; color: #0f1b3d; padding-left: 12px; border-left: 6px solid #f59e0b; }
+
+        /* Stat cards: 4 colours */
+        .admin-main .card { border: 0; border-radius: 18px; box-shadow: 0 8px 22px rgba(15,23,42,0.10);
+            border-top: 6px solid #2563eb; transition: transform .2s; }
+        .admin-main .row > div:hover > .card.text-center { transform: translateY(-6px); }
+        .admin-main .card h3 { font-weight: 800; font-size: 34px; color: #0f1b3d; }
+        .admin-main .row > div:nth-child(2) > .card { border-top-color: #16a34a; }
+        .admin-main .row > div:nth-child(3) > .card { border-top-color: #f59e0b; }
+        .admin-main .row > div:nth-child(4) > .card { border-top-color: #7c3aed; }
+        .admin-main .row > div:nth-child(1) > .card h3 { color: #1d4ed8; }
+        .admin-main .row > div:nth-child(2) > .card h3 { color: #15803d; }
+        .admin-main .row > div:nth-child(3) > .card h3 { color: #b45309; }
+        .admin-main .row > div:nth-child(4) > .card h3 { color: #6d28d9; }
+
+        /* Tables */
+        .admin-main .table { border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden;
+            background: #ffffff; box-shadow: 0 8px 22px rgba(15,23,42,0.10); border: 0; }
+        .admin-main .table > :not(caption) > * > * { border-color: #e4e7ec; padding: 12px 14px; }
+        .admin-main .table thead th { background: linear-gradient(135deg, #0f1b3d, #1e3a8a) !important; color: #fff;
+            border: 0; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+        .admin-main .table tbody tr:nth-child(even) { background: #f8fafc; }
+        .admin-main .table tbody tr:hover { background: #e0ecff; }
+
+        /* Status pills made by JavaScript */
+        .pill { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
+        .pill-green { background: #dcfce7; color: #166534; }
+        .pill-red { background: #fee2e2; color: #991b1b; }
+        .pill-blue { background: #dbeafe; color: #1e40af; }
+
+        /* Add station form */
+        .admin-main .form-control, .admin-main .form-select { border-radius: 12px; border: 1.5px solid #d0d5dd; padding: 10px 12px; }
+        .admin-main .form-control:focus, .admin-main .form-select:focus { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,0.15); }
+        .btn { border-radius: 999px; font-weight: 600; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0; padding: 9px 24px; box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
+        .btn-outline-danger { border-width: 2px; }
+
+        .footer { border-top: 5px solid #2563eb; }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility Admin</a>
+                <div class="ms-auto">
+                    <span id="admin-welcome-nav" class="nav-link d-inline" style="color: #e6eaf0;"></span>
+                    <a href="#" id="admin-logout-link" class="nav-link d-inline"
+                        style="color: #e6eaf0; cursor: pointer;">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <div class="container my-5">
+
+            <h2 class="mb-4">Admin Dashboard</h2>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="card text-center p-3">
+                        <h3 id="stat-users">-</h3>
+                        <p class="text-muted mb-0">Total Users</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center p-3">
+                        <h3 id="stat-stations">-</h3>
+                        <p class="text-muted mb-0">Total Stations</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center p-3">
+                        <h3 id="stat-bookings">-</h3>
+                        <p class="text-muted mb-0">Total Bookings</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center p-3">
+                        <h3 id="stat-revenue">-</h3>
+                        <p class="text-muted mb-0">Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <h4 class="mb-3">Registered Users</h4>
+            <table class="table table-bordered mb-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registered On</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+                    <tr>
+                        <td colspan="4" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Manage Stations -->
+            <h4 class="mb-3">Manage Charging Stations</h4>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="add-station-form" class="row g-3">
+                        <div class="col-md-3">
+                            <input type="text" name="station_name" class="form-control" placeholder="Station Name"
+                                maxlength="100" required>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" name="location" class="form-control" placeholder="Location"
+                                maxlength="150" required>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="connector_type" class="form-select" required>
+                                <option value="">Connector</option>
+                                <option value="Type 2">Type 2</option>
+                                <option value="CCS">CCS</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" name="latitude" class="form-control" placeholder="Latitude" step="any"
+                                min="6" max="37">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" name="longitude" class="form-control" placeholder="Longitude"
+                                step="any" min="68" max="98">
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Add Station</button>
+                        </div>
+                    </form>
+                    <p id="add-station-result" class="mt-2 mb-0"></p>
+                </div>
+            </div>
+
+            <table class="table table-bordered mb-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Station Name</th>
+                        <th>Location</th>
+                        <th>Connector</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="stations-table-body">
+                    <tr>
+                        <td colspan="5" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Bookings Table -->
+            <h4 class="mb-3">All Bookings</h4>
+            <table class="table table-bordered mb-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Station</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-table-body">
+                    <tr>
+                        <td colspan="5" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Payments Table -->
+            <h4 class="mb-3">Manage Payments</h4>
+            <table class="table table-bordered mb-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="payments-table-body">
+                    <tr>
+                        <td colspan="4" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Reports -->
+            <h4 class="mb-3">Reports & Analytics</h4>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card text-center p-3">
+                        <h3 id="report-confirmed">-</h3>
+                        <p class="text-muted mb-0">Confirmed Bookings</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center p-3">
+                        <h3 id="report-cancelled">-</h3>
+                        <p class="text-muted mb-0">Cancelled Bookings</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center p-3">
+                        <h3 id="report-avg-revenue">-</h3>
+                        <p class="text-muted mb-0">Avg. Revenue per Booking</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>Admin Panel</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="AdminDashboard.html">Admin Dashboard</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+
+        // Stops names from the database being treated as HTML
+        function escapeHTML(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Protect this page: only a logged-in admin can view it, and show their name
+        fetch('http://127.0.0.1:5000/admin-whoami', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                if (!data.admin_name) {
+                    window.location.href = 'AdminLogin.html';
+                } else {
+                    document.getElementById('admin-welcome-nav').textContent = 'Welcome, ' + data.admin_name + ' | ';
+                }
+            });
+
+        document.getElementById('admin-logout-link').addEventListener('click', function (event) {
+            event.preventDefault();
+            fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                .then(function () { window.location.href = 'AdminLogin.html'; });
+        });
+
+        // Load stats
+        fetch('http://127.0.0.1:5000/api/admin/stats', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (stats) {
+                document.getElementById('stat-users').textContent = stats.total_users;
+                document.getElementById('stat-stations').textContent = stats.total_stations;
+                document.getElementById('stat-bookings').textContent = stats.total_bookings;
+                document.getElementById('stat-revenue').textContent = '₹' + stats.total_revenue;
+
+                var avg = stats.total_bookings > 0 ? (stats.total_revenue / stats.total_bookings).toFixed(2) : 0;
+                document.getElementById('report-avg-revenue').textContent = '₹' + avg;
+            });
+
+        // Load users
+        fetch('http://127.0.0.1:5000/api/admin/users', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (users) {
+                var tbody = document.getElementById('users-table-body');
+                tbody.innerHTML = '';
+
+                for (var i = 0; i < users.length; i++) {
+                    var u = users[i];
+                    tbody.innerHTML +=
+                        '<tr>' +
+                        '<td>' + escapeHTML(u.full_name) + '</td>' +
+                        '<td>' + escapeHTML(u.email) + '</td>' +
+                        '<td>' + u.phone + '</td>' +
+                        '<td>' + u.register_date + '</td>' +
+                        '</tr>';
+                }
+            });
+
+        // Load bookings + reports
+        fetch('http://127.0.0.1:5000/api/admin/bookings', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (bookings) {
+                var tbody = document.getElementById('bookings-table-body');
+                tbody.innerHTML = '';
+
+                var confirmedCount = 0;
+                var cancelledCount = 0;
+
+                for (var i = 0; i < bookings.length; i++) {
+                    var b = bookings[i];
+                    var bookingPill = (b.status === 'Cancelled') ? 'pill-red' : 'pill-green';
+                    tbody.innerHTML +=
+                        '<tr>' +
+                        '<td>' + escapeHTML(b.user_name) + '</td>' +
+                        '<td>' + escapeHTML(b.station_name) + '</td>' +
+                        '<td>' + b.booking_date + '</td>' +
+                        '<td>' + b.booking_time + '</td>' +
+                        '<td><span class="pill ' + bookingPill + '">' + b.status + '</span></td>' +
+                        '</tr>';
+
+                    if (b.status === 'Confirmed') {
+                        confirmedCount++;
+                    } else if (b.status === 'Cancelled') {
+                        cancelledCount++;
+                    }
+                }
+
+                document.getElementById('report-confirmed').textContent = confirmedCount;
+                document.getElementById('report-cancelled').textContent = cancelledCount;
+            });
+
+        // Load payments
+        fetch('http://127.0.0.1:5000/api/admin/payments', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (payments) {
+                var tbody = document.getElementById('payments-table-body');
+                tbody.innerHTML = '';
+
+                for (var i = 0; i < payments.length; i++) {
+                    var p = payments[i];
+                    tbody.innerHTML +=
+                        '<tr>' +
+                        '<td>' + escapeHTML(p.user_name) + '</td>' +
+                        '<td>₹' + p.amount + '</td>' +
+                        '<td><span class="pill ' + (p.payment_status === 'Success' ? 'pill-green' : 'pill-red') + '">' + p.payment_status + '</span></td>' +
+                        '<td>' + p.payment_date + '</td>' +
+                        '</tr>';
+                }
+            });
+
+        // Load and manage stations
+        function loadStations() {
+            fetch('http://127.0.0.1:5000/api/stations')
+                .then(function (response) { return response.json(); })
+                .then(function (stations) {
+                    var tbody = document.getElementById('stations-table-body');
+                    tbody.innerHTML = '';
+
+                    for (var i = 0; i < stations.length; i++) {
+                        var s = stations[i];
+                        tbody.innerHTML +=
+                            '<tr>' +
+                            '<td>' + escapeHTML(s.station_name) + '</td>' +
+                            '<td>' + escapeHTML(s.location) + '</td>' +
+                            '<td><span class="pill pill-blue">' + s.connector_type + '</span></td>' +
+                            '<td><span class="pill pill-green">' + s.availability + '</span></td>' +
+                            '<td><button class="btn btn-sm btn-outline-danger delete-station-btn" data-id="' + s.station_id + '">Delete</button></td>' +
+                            '</tr>';
+                    }
+
+                    var deleteButtons = document.querySelectorAll('.delete-station-btn');
+                    for (var j = 0; j < deleteButtons.length; j++) {
+                        deleteButtons[j].addEventListener('click', function () {
+                            if (!confirm('Are you sure you want to delete this station?')) {
+                                return;
+                            }
+                            var stationId = this.getAttribute('data-id');
+                            var formData = new FormData();
+                            formData.append('station_id', stationId);
+
+                            fetch('http://127.0.0.1:5000/api/admin/delete-station', {
+                                method: 'POST',
+                                body: formData,
+                                credentials: 'include'
+                            })
+                                .then(function (response) { return response.text(); })
+                                .then(function (message) {
+                                    alert(message);
+                                    loadStations();
+                                });
+                        });
+                    }
+                });
+        }
+
+        loadStations();
+
+        document.getElementById('add-station-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var stationName = document.querySelector('#add-station-form [name="station_name"]').value;
+            if (stationName.trim().length < 3) {
+                alert('Station name must be at least 3 characters long.');
+                return;
+            }
+
+            var location = document.querySelector('#add-station-form [name="location"]').value;
+            if (location.trim().length < 3) {
+                alert('Location must be at least 3 characters long.');
+                return;
+            }
+
+            // Latitude and longitude are optional, but if one is typed the other is needed too,
+            // and they must be inside India (lat 6 to 37, lng 68 to 98)
+            var latitudeText = document.querySelector('#add-station-form [name="latitude"]').value.trim();
+            var longitudeText = document.querySelector('#add-station-form [name="longitude"]').value.trim();
+            if ((latitudeText === '') !== (longitudeText === '')) {
+                alert('Please enter both Latitude and Longitude, or leave both empty.');
+                return;
+            }
+            if (latitudeText !== '') {
+                var latitudeValue = parseFloat(latitudeText);
+                var longitudeValue = parseFloat(longitudeText);
+                if (isNaN(latitudeValue) || latitudeValue < 6 || latitudeValue > 37) {
+                    alert('Latitude must be between 6 and 37 (India).');
+                    return;
+                }
+                if (isNaN(longitudeValue) || longitudeValue < 68 || longitudeValue > 98) {
+                    alert('Longitude must be between 68 and 98 (India).');
+                    return;
+                }
+            }
+
+            if (document.querySelector('#add-station-form [name="connector_type"]').value === '') {
+                alert('Please select a connector type.');
+                return;
+            }
+
+            var formData = new FormData(this);
+            fetch('http://127.0.0.1:5000/api/admin/add-station', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            })
+                .then(function (response) { return response.text(); })
+                .then(function (message) {
+                    var resultBox = document.getElementById('add-station-result');
+                    resultBox.textContent = message;
+                    var added = message.toLowerCase().indexOf('success') !== -1 || message.toLowerCase().indexOf('added') !== -1;
+                    resultBox.style.color = added ? 'green' : 'red';
+                    if (added) { this.reset(); }
+                    loadStations();
+                }.bind(this));
+        });
+    </script>
+
+</body>
+
+</html>

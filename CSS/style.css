@@ -1,0 +1,612 @@
+/* =========================================
+   E-MOBILITY HOME PAGE
+   Theme: Dark Navy + Electric Blue
+========================================= */
+
+
+/* ---------- Basic Settings ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #172033;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    background-color: #101828;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #e6eaf0 !important;
+    margin-left: 12px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #60a5fa !important;
+}
+
+.signup-btn {
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+    padding: 8px 16px !important;
+}
+
+.signup-btn:hover {
+    background-color: #3b82f6;
+    color: #ffffff !important;
+}
+
+
+/* ---------- Hero Section ---------- */
+
+.hero-section {
+    background: linear-gradient(135deg,
+            #101828,
+            #172554);
+
+    color: #ffffff;
+    padding: 90px 0;
+}
+
+.small-heading {
+    color: #60a5fa;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-section h1 {
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 15px 0 20px;
+}
+
+.hero-section h1 span {
+    color: #60a5fa;
+}
+
+.hero-description {
+    font-size: 18px;
+    color: #d7deea;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-features {
+    margin-top: 10px;
+}
+
+.hero-feature-item {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.hero-feature-icon {
+    display: inline-block;
+    font-size: 24px;
+    color: #60a5fa;
+    margin-bottom: 6px;
+}
+
+.hero-feature-item p {
+    color: #d7deea;
+    font-size: 14px;
+    margin: 0;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+}
+/* ---------- Common Sections ---------- */
+
+.services-section,
+.about-section,
+.stations-section,
+.map-section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading h2,
+.why-section h2,
+.about-section h2 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #172033;
+}
+
+.section-heading p {
+    color: #667085;
+    max-width: 700px;
+    margin: 10px auto;
+}
+
+.section-label {
+    color: #2563eb !important;
+    font-size: 13px !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+
+/* ---------- Services ---------- */
+
+.services-section {
+    background-color: #f4f6f8;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border: 1px solid #e1e6ed;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16, 24, 40, 0.10);
+}
+
+.service-number {
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #172033;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #667085;
+    min-height: 100px;
+}
+
+.service-card a {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+
+/* ---------- Why Choose Us ---------- */
+
+.why-section {
+    background-color: #e9eef5;
+    padding: 80px 0;
+}
+
+.section-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.why-section p {
+    color: #667085;
+}
+
+.why-point {
+    margin-top: 25px;
+    padding-left: 18px;
+    border-left: 4px solid #2563eb;
+}
+
+.why-point h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.why-point p {
+    color: #667085;
+}
+
+
+/* ---------- About ---------- */
+
+.about-section {
+    background-color: #ffffff;
+}
+
+.about-section p {
+    color: #667085;
+}
+
+
+/* ---------- How It Works ---------- */
+
+.how-section {
+    background-color: #101828;
+    color: #ffffff;
+    padding: 80px 0;
+}
+
+.how-section h2 {
+    color: #ffffff;
+}
+
+.how-section .section-heading p {
+    color: #cbd5e1;
+}
+
+.step-card {
+    background-color: #172033;
+    border: 1px solid #344054;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+}
+
+.step-card span {
+    color: #60a5fa;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.step-card p {
+    color: #cbd5e1;
+}
+
+
+/* ---------- Charging Stations ---------- */
+
+.stations-section {
+    background-color: #f4f6f8;
+}
+
+.station-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e1e6ed;
+    height: 100%;
+}
+
+.station-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.station-info {
+    padding: 25px;
+}
+
+.available {
+    display: inline-block;
+    background-color: #e8f1ff;
+    color: #2563eb;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.station-info h3 {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.station-info p {
+    color: #667085;
+}
+
+
+/* ---------- Ratings (Flipkart style, project palette) ---------- */
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.rating-star {
+    font-size: 12px;
+}
+
+.rating-badge-new {
+    background-color: #667085;
+}
+
+.review-count-text {
+    font-size: 13px;
+    color: #667085;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+
+/* ---------- Statistics ---------- */
+
+.stats-section {
+    background-color: #172033;
+    padding: 65px 0;
+}
+
+.stat-card {
+    color: #ffffff;
+}
+
+.stat-card h3 {
+    color: #60a5fa;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.stat-card p {
+    color: #cbd5e1;
+}
+
+
+/* ---------- Map ---------- */
+
+.map-container {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #d0d5dd;
+}
+
+
+/* ---------- CTA ---------- */
+
+.cta-section {
+    background: linear-gradient(135deg,
+            #101828,
+            #1e3a8a);
+
+    color: #ffffff;
+    padding: 80px 0;
+}
+
+.cta-section h2 {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    color: #dbe4f0;
+    margin-bottom: 25px;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer {
+    background-color: #0b1220;
+    color: #ffffff;
+    padding: 55px 0 20px;
+}
+
+.footer h3 {
+    font-size: 25px;
+}
+
+.footer h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #aeb8c7;
+}
+
+.footer a {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: #60a5fa;
+}
+
+.footer hr {
+    border-color: #344054;
+    margin: 30px 0 20px;
+}
+
+.copyright {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 0;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .signup-btn {
+        display: inline-block;
+    }
+
+    .hero-section {
+        padding: 60px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+       .hero-image {
+        margin-top: 35px;
+    }
+
+    .services-section,
+    .about-section,
+    .stations-section,
+    .map-section,
+    .why-section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2,
+    .why-section h2,
+    .about-section h2 {
+        font-size: 30px;
+    }
+
+    .section-image {
+        height: 280px;
+    }
+
+    .service-card p {
+        min-height: auto;
+    }
+
+    .cta-section {
+        padding: 60px 20px;
+    }
+
+    .cta-section h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+/* ---------- Stations Page Dashboard Theme ---------- */
+
+.stations-dashboard {
+    background: linear-gradient(135deg, #101828, #172554);
+    padding: 60px 0;
+    min-height: 100vh;
+}
+
+.stations-dashboard .breadcrumb-label {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stations-dashboard h2 {
+    color: #ffffff;
+}
+
+.stations-dashboard .text-muted {
+    color: #a3aecb !important;
+}
+
+.stations-dashboard #stations-map {
+    border: 1px solid #2b3a5a;
+}
+
+.stations-dashboard .station-card {
+    background-color: #1a2540;
+    border: 1px solid #2b3a5a;
+}
+
+.stations-dashboard .station-info h3 {
+    color: #ffffff;
+}
+
+.stations-dashboard .station-info p {
+    color: #a3aecb;
+}
+
+.stations-dashboard .available {
+    background-color: #06381f;
+    color: #4ade80;
+}
+
+.stations-dashboard .rating-badge {
+    background-color: #223357;
+    color: #60a5fa;
+}
+
+.stations-dashboard .rating-badge-new {
+    background-color: #2b3a5a;
+    color: #a3aecb;
+}
+
+.stations-dashboard .review-count-text {
+    color: #a3aecb;
+}
+
+.stations-dashboard .connector-filter-btn.btn-outline-primary {
+    color: #a3aecb;
+    border-color: #2b3a5a;
+}

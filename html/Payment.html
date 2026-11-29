@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link"
+                                href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#"
+                                id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+
+                            <h2 class="text-center mb-4">Payment</h2>
+
+                            <div id="booking-summary">
+                                <p class="text-center">Loading booking details...</p>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong>Amount to Pay:</strong>
+                                <strong>₹200.00</strong>
+                            </div>
+
+                            <!-- Payment Method Selection -->
+                            <h6 class="mb-3">Select Payment Method</h6>
+
+                            <div class="mb-4">
+
+                                <div class="form-check border rounded p-3 mb-2">
+                                    <input class="form-check-input" type="radio" name="payment-method" id="method-card"
+                                        value="Card" checked>
+                                    <label class="form-check-label d-flex align-items-center" for="method-card">
+                                        <span class="me-2" style="font-size: 20px;">💳</span> Credit / Debit Card
+                                    </label>
+                                </div>
+
+                                <div class="form-check border rounded p-3 mb-2">
+                                    <input class="form-check-input" type="radio" name="payment-method" id="method-upi"
+                                        value="UPI">
+                                    <label class="form-check-label d-flex align-items-center" for="method-upi">
+                                        <span class="me-2" style="font-size: 20px;">📱</span> UPI
+                                    </label>
+                                </div>
+
+                                <div class="form-check border rounded p-3">
+                                    <input class="form-check-input" type="radio" name="payment-method"
+                                        id="method-netbanking" value="Net Banking">
+                                    <label class="form-check-label d-flex align-items-center" for="method-netbanking">
+                                        <span class="me-2" style="font-size: 20px;">🏦</span> Net Banking
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <p class="text-muted small">
+                                Note: This is a simulated payment for academic demonstration purposes.
+                                No real payment gateway is used.
+                            </p>
+
+                            <div class="d-grid">
+                                <button id="pay-btn" class="btn btn-primary">Pay Now</button>
+                            </div>
+
+                            <p id="payment-result" class="text-center mt-3"></p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        var params = new URLSearchParams(window.location.search);
+        var bookingId = params.get('booking_id');
+        var payButton = document.getElementById('pay-btn');
+        var paymentResult = document.getElementById('payment-result');
+
+        // No booking id in the link: nothing to pay for
+        if (!bookingId || bookingId === 'undefined') {
+            document.getElementById('booking-summary').innerHTML =
+                '<p class="text-center text-danger">No booking selected. Please book a slot first.</p>';
+            payButton.disabled = true;
+        } else {
+            fetch('http://127.0.0.1:5000/api/booking/' + bookingId, { credentials: 'include' })
+                .then(function (response) { return response.json(); })
+                .then(function (booking) {
+                    if (booking.error) {
+                        document.getElementById('booking-summary').innerHTML =
+                            '<p class="text-center text-danger">Booking not found. Please log in and try again.</p>';
+                        payButton.disabled = true;
+                        return;
+                    }
+                    document.getElementById('booking-summary').innerHTML =
+                        '<p><strong>Station:</strong> ' + booking.station_name + '</p>' +
+                        '<p><strong>Date:</strong> ' + booking.booking_date + '</p>' +
+                        '<p><strong>Time:</strong> ' + booking.booking_time + '</p>';
+                })
+                .catch(function () {
+                    document.getElementById('booking-summary').innerHTML =
+                        '<p class="text-center text-danger">Could not load booking. Is Flask running?</p>';
+                    payButton.disabled = true;
+                });
+        }
+
+        payButton.addEventListener('click', function () {
+            var selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+            var formData = new FormData();
+            formData.append('booking_id', bookingId);
+            formData.append('payment_method', selectedMethod);
+
+            // Stop double clicks while the payment is being processed
+            payButton.disabled = true;
+
+            fetch('http://127.0.0.1:5000/make-payment', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            })
+                .then(function (response) { return response.text(); })
+                .then(function (message) {
+                    if (message.indexOf('successful') !== -1) {
+                        paymentResult.className = 'text-center mt-3 text-success';
+                        paymentResult.textContent = message + ' (via ' + selectedMethod + ')';
+                        setTimeout(function () {
+                            window.location.href = 'BookingHistory.html';
+                        }, 1500);
+                    } else {
+                        // Payment failed (already paid, cancelled, not logged in...): stay on this page
+                        paymentResult.className = 'text-center mt-3 text-danger';
+                        paymentResult.textContent = message;
+                        payButton.disabled = false;
+                    }
+                })
+                .catch(function () {
+                    paymentResult.className = 'text-center mt-3 text-danger';
+                    paymentResult.textContent = 'Something went wrong. Is Flask running?';
+                    payButton.disabled = false;
+                });
+        });
+    </script>
+    
+
+    <script>
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+</body>
+
+</html>

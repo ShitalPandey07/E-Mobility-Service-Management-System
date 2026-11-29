@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charging Stations - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+
+    <!-- Extra colours and effects only. Layout, images and map are NOT changed. -->
+    <style>
+        .navbar { background: linear-gradient(90deg, #060b16, #101828 60%, #172554); border-bottom: 3px solid #2563eb; }
+
+        .stations-dashboard {
+            background: radial-gradient(circle at 85% 8%, rgba(59,130,246,0.30), transparent 40%),
+                        radial-gradient(circle at 5% 95%, rgba(245,158,11,0.14), transparent 40%),
+                        linear-gradient(135deg, #060b16, #101828 50%, #1e3a8a);
+            border-top: 4px solid #f59e0b;
+        }
+        .stations-dashboard h2 { font-weight: 800; font-size: 2.4rem; }
+        .stations-dashboard h2::after { content: ""; display: block; width: 80px; height: 5px; border-radius: 5px;
+            margin-top: 12px; background: linear-gradient(90deg, #3b82f6, #f59e0b); }
+        .stations-dashboard .text-muted { color: #bfd2f5 !important; }
+
+        /* Search box */
+        .stations-dashboard .input-group { border-radius: 999px; overflow: hidden;
+            box-shadow: 0 0 0 3px rgba(96,165,250,0.35), 0 12px 28px rgba(0,0,0,0.35); }
+        .stations-dashboard .input-group .input-group-text,
+        .stations-dashboard .input-group .form-control { border: 0 !important; padding-top: 12px; padding-bottom: 12px; }
+        .stations-dashboard .input-group .form-control:focus { box-shadow: none; }
+
+        /* Map + car image panel */
+        .stations-dashboard .row.justify-content-center .station-card {
+            background: linear-gradient(135deg, #16223f, #1a2540); border: 2px solid #3b82f6;
+            border-radius: 20px; box-shadow: 0 0 0 5px rgba(59,130,246,0.18), 0 22px 50px rgba(0,0,0,0.45);
+        }
+        .stations-dashboard #stations-map { border: 3px solid #ffffff; box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+
+        /* Connector filter buttons */
+        .connector-filter-btn { border-radius: 999px !important; padding: 9px 26px; font-weight: 700; border-width: 2px; }
+        .stations-dashboard .connector-filter-btn.btn-outline-primary { color: #cfe0ff; border-color: #3b82f6; background: rgba(59,130,246,0.10); }
+        .stations-dashboard .connector-filter-btn.btn-outline-primary:hover { background: #2563eb; color: #fff; }
+
+        /* Station cards (created by JavaScript): 3 colours repeat */
+        #stations-container .station-card {
+            background: linear-gradient(160deg, #1a2540, #16203a); border: 1px solid #3a4d7a;
+            border-top: 6px solid #3b82f6; border-radius: 18px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35); transition: transform .25s, box-shadow .25s;
+        }
+        #stations-container .station-card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(0,0,0,0.55); }
+        #stations-container > div:nth-child(3n+2) .station-card { border-top-color: #22c55e; }
+        #stations-container > div:nth-child(3n+3) .station-card { border-top-color: #f59e0b; }
+
+        #stations-container .available { background: #064e2b; color: #86efac; border: 1px solid #22c55e; }
+        #stations-container .available::before { content: "● "; color: #22c55e; }
+        #stations-container .station-info h3 { font-weight: 800; }
+        #stations-container .station-info p strong { color: #fbbf24; }
+        #stations-container .rating-badge { background: #f59e0b; color: #1f2937; border-radius: 6px; }
+        #stations-container .rating-badge-new { background: #3a4d7a; color: #dbeafe; }
+        #stations-container .rating-star { color: #7c2d12; }
+        #stations-container .btn-primary { border-radius: 999px; padding: 8px 22px; font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0; box-shadow: 0 6px 16px rgba(37,99,235,0.45); }
+        #stations-container .btn-primary:hover { transform: translateY(-2px); }
+
+        .footer { border-top: 5px solid #2563eb; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link" href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#" id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+    <!-- Main Content -->
+
+    <main class="stations-dashboard">
+
+        <div class="container">
+
+            <h2 class="mb-3">Charging Stations</h2>
+            <p class="text-muted mb-4">Choose a convenient charging station.</p>
+
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background-color: #ffffff; border-color: #d0d5dd; color: #667085;">🔍</span>
+                        <input type="text" id="station-search" class="form-control" placeholder="Search by station name or location..." style="background-color: #ffffff; border-color: #d0d5dd; color: #172033;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="station-card mb-5" style="padding: 15px; margin-bottom: 40px;">
+                        <div class="row g-3">
+                            <div class="col-lg-8">
+                                <div id="stations-map" style="height: 400px; border-radius: 10px;"></div>
+                            </div>
+                            <div class="col-lg-4">
+                                <img src="images/car.jpg" alt="Electric Vehicle" style="width: 100%; height: 400px; object-fit: contain; background-color: #0b1220; border-radius: 10px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector Type Filter -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="connector-filters">
+                <button type="button" class="btn btn-primary connector-filter-btn" data-connector="All">All</button>
+                <button type="button" class="btn btn-outline-primary connector-filter-btn" data-connector="Type 2">Type 2</button>
+                <button type="button" class="btn btn-outline-primary connector-filter-btn" data-connector="CCS">CCS</button>
+            </div>
+
+            <!-- Stations will be loaded here by JavaScript -->
+            <div id="stations-container" class="row g-4">
+                <p class="text-center">Loading stations...</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Our own JavaScript to load and filter stations -->
+    <script>
+        var allStations = [];
+        var currentFilter = 'All';
+        var currentSearch = '';
+
+        // Set up the map, centered on Mumbai where our stations are
+        var stationsMap = L.map('stations-map').setView([19.09, 72.87], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(stationsMap);
+
+        // Force the map to recalculate its size after the page fully loads
+        setTimeout(function () {
+            stationsMap.invalidateSize();
+        }, 300);
+
+        // Keep track of markers so we can clear and redraw them when the search changes
+        var currentMarkers = [];
+
+        function addStationMarkers(stations) {
+            // Remove old markers first
+            for (var m = 0; m < currentMarkers.length; m++) {
+                stationsMap.removeLayer(currentMarkers[m]);
+            }
+            currentMarkers = [];
+
+            for (var i = 0; i < stations.length; i++) {
+                var station = stations[i];
+                if (station.latitude !== null && station.longitude !== null) {
+                    var marker = L.marker([station.latitude, station.longitude])
+                        .addTo(stationsMap)
+                        .bindPopup('<strong>' + station.station_name + '</strong><br>' + station.location + '<br>Connector: ' + station.connector_type);
+                    currentMarkers.push(marker);
+                }
+            }
+        }
+
+        // Draw the station cards, showing only the ones matching the current filter and search
+        function renderStations() {
+            var container = document.getElementById('stations-container');
+            container.innerHTML = '';
+
+            var stationsToShow = [];
+            for (var i = 0; i < allStations.length; i++) {
+                var matchesFilter = (currentFilter === 'All' || allStations[i].connector_type === currentFilter);
+                var matchesSearch = (
+                    allStations[i].station_name.toLowerCase().indexOf(currentSearch) !== -1 ||
+                    allStations[i].location.toLowerCase().indexOf(currentSearch) !== -1
+                );
+                if (matchesFilter && matchesSearch) {
+                    stationsToShow.push(allStations[i]);
+                }
+            }
+
+            addStationMarkers(stationsToShow);
+
+            if (stationsToShow.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">No stations found matching your search.</p>';
+                return;
+            }
+
+            for (var j = 0; j < stationsToShow.length; j++) {
+                var station = stationsToShow[j];
+
+                var rating = station.avg_rating || 0;
+                var reviewCount = station.total_reviews || 0;
+
+                var ratingHTML;
+                if (rating > 0) {
+                    ratingHTML =
+                        '<div class="rating-row">' +
+                        '<span class="rating-badge">' + rating + ' <span class="rating-star">&#9733;</span></span>' +
+                        '<span class="review-count-text">' + reviewCount + (reviewCount === 1 ? ' Review' : ' Reviews') + '</span>' +
+                        '</div>';
+                } else {
+                    ratingHTML =
+                        '<div class="rating-row">' +
+                        '<span class="rating-badge rating-badge-new">New</span>' +
+                        '<span class="review-count-text">No reviews yet</span>' +
+                        '</div>';
+                }
+
+                var cardHTML =
+                    '<div class="col-12 col-md-6 col-lg-4">' +
+                    '<div class="station-card">' +
+                    '<div class="station-info">' +
+                    '<span class="available">' + station.availability + '</span>' +
+                    '<h3>' + station.station_name + '</h3>' +
+                    ratingHTML +
+                    '<p>' + station.location + '</p>' +
+                    '<p><strong>Connector:</strong> ' + station.connector_type + '</p>' +
+                    '<a href="StationDetail.html?id=' + station.station_id + '" class="btn btn-primary">View Station</a>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+
+                container.innerHTML += cardHTML;
+            }
+        }
+
+        // Fetch the real stations once, then render them
+        fetch('http://127.0.0.1:5000/api/stations')
+            .then(function (response) { return response.json(); })
+            .then(function (stations) {
+                allStations = stations;
+                renderStations();
+            })
+            .catch(function (error) {
+                document.getElementById('stations-container').innerHTML =
+                    '<p class="text-center text-danger">Could not load stations. Is Flask running?</p>';
+            });
+
+        // Handle filter button clicks
+        var filterButtons = document.querySelectorAll('.connector-filter-btn');
+        for (var k = 0; k < filterButtons.length; k++) {
+            filterButtons[k].addEventListener('click', function () {
+                for (var m = 0; m < filterButtons.length; m++) {
+                    filterButtons[m].classList.remove('btn-primary');
+                    filterButtons[m].classList.add('btn-outline-primary');
+                }
+                this.classList.remove('btn-outline-primary');
+                this.classList.add('btn-primary');
+
+                currentFilter = this.getAttribute('data-connector');
+                renderStations();
+            });
+        }
+
+        // Handle search box typing
+        document.getElementById('station-search').addEventListener('input', function () {
+            currentSearch = this.value.toLowerCase();
+            renderStations();
+        });
+    </script>
+
+    <script>
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

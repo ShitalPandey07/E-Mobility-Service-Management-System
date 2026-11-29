@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pick Station Locations (helper)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body { margin:0; font-family: Arial, sans-serif; display:flex; height:100vh; }
+  #side { width:360px; padding:12px; overflow:auto; background:#f5f7fb; box-sizing:border-box; }
+  #map { flex:1; }
+  h3 { margin:0 0 8px; }
+  select, button, textarea { width:100%; margin:6px 0; padding:8px; font-size:14px; box-sizing:border-box; }
+  button { background:#0d6efd; color:#fff; border:0; border-radius:6px; cursor:pointer; }
+  textarea { height:240px; font-family:monospace; font-size:12px; }
+  .hint { font-size:13px; color:#444; }
+  #current { background:#fff; border:1px solid #ccd; border-radius:6px; padding:8px; font-size:13px; }
+</style>
+</head>
+<body>
+<div id="side">
+  <h3>Station location picker</h3>
+  <p class="hint">1) Station chuno &nbsp; 2) Map ko <b>zoom</b> karo (asli building / petrol pump / mall / road) &nbsp; 3) Us jagah par <b>click</b> karo &nbsp; 4) <b>Save this station</b> dabao.<br>
+  Railway line (kaali-safed patri) par click mat karna.</p>
+
+  <select id="stationSelect"></select>
+  <div id="current">Abhi koi jagah nahi chuni.</div>
+  <button id="saveBtn">Save this station</button>
+
+  <p class="hint"><b>Generated SQL</b> (sab stations ke baad ye poora copy karke MySQL Shell mein paste karo):</p>
+  <textarea id="sqlBox" readonly>USE emobility_db;
+</textarea>
+  <button id="copyBtn">Copy SQL</button>
+</div>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // id, name, current (old) latitude and longitude
+  var stations = [
+    [1,"City Center",19.0596,72.8295],
+    [2,"Highway",19.1197,72.8545],
+    [3,"Green Park",19.2086,72.9717],
+    [4,"Vasai West EV Hub",19.3919,72.8397],
+    [5,"Vasai East Charging Point",19.398,72.859],
+    [6,"Virar",19.4559,72.8088],
+    [7,"Nalasopara",19.4173,72.8227],
+    [8,"Borivali",19.2307,72.8567],
+    [9,"Kandivali",19.213467,72.849128],
+    [10,"Malad",19.184758,72.831618],
+    [11,"Goregaon",19.1663,72.8526],
+    [12,"Powai",19.1176,72.906],
+    [13,"Ghatkopar",19.0835,72.9111],
+    [14,"Dadar",19.026724,72.838047],
+    [15,"Vashi",19.0771,72.9987]
+  ];
+  // NOTE: names are shown only for your help. SQL uses station_id, so names need not match exactly.
+
+  var map = L.map('map').setView([19.25, 72.88], 11);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var select = document.getElementById('stationSelect');
+  var sqlBox = document.getElementById('sqlBox');
+  var currentBox = document.getElementById('current');
+  var picked = null;          // {lat, lng} chosen by click
+  var pickMarker = null;      // blue marker for the click
+  var oldMarker = null;       // grey circle showing old position
+  var doneIds = {};
+
+  stations.forEach(function (s) {
+    var opt = document.createElement('option');
+    opt.value = s[0];
+    opt.textContent = s[0] + " - " + s[1];
+    select.appendChild(opt);
+  });
+
+  function currentStation() {
+    var id = Number(select.value);
+    return stations.filter(function (s) { return s[0] === id; })[0];
+  }
+
+  function showOld() {
+    var s = currentStation();
+    if (oldMarker) { map.removeLayer(oldMarker); }
+    oldMarker = L.circleMarker([s[2], s[3]], { radius: 8, color: 'red', fillOpacity: 0.3 }).addTo(map)
+      .bindTooltip("Purani position: " + s[1]);
+    map.setView([s[2], s[3]], 16);
+    if (pickMarker) { map.removeLayer(pickMarker); pickMarker = null; }
+    picked = null;
+    currentBox.textContent = "Laal gola = purani position. Ab sahi jagah par click karo.";
+  }
+
+  select.addEventListener('change', showOld);
+  showOld();
+
+  map.on('click', function (e) {
+    picked = { lat: e.latlng.lat.toFixed(6), lng: e.latlng.lng.toFixed(6) };
+    if (pickMarker) { map.removeLayer(pickMarker); }
+    pickMarker = L.marker(e.latlng).addTo(map);
+    currentBox.textContent = "Chuni hui jagah: " + picked.lat + ", " + picked.lng;
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    if (!picked) { alert("Pehle map par click karke jagah chuno."); return; }
+    var s = currentStation();
+    var line = "UPDATE charging_stations SET latitude=" + picked.lat + ", longitude=" + picked.lng +
+               " WHERE station_id=" + s[0] + "; -- " + s[1] + "\n";
+    // remove an older line for the same station, then add the new one
+    var lines = sqlBox.value.split("\n").filter(function (l) {
+      return l.trim() !== "" && l.indexOf("WHERE station_id=" + s[0] + ";") === -1;
+    });
+    lines.push(line.trim());
+    sqlBox.value = lines.join("\n") + "\n";
+    doneIds[s[0]] = true;
+    var left = stations.length - Object.keys(doneIds).length;
+    currentBox.textContent = "Saved: " + s[1] + ". Baaki stations: " + left;
+    // move to next station automatically
+    var idx = stations.indexOf(s);
+    if (idx < stations.length - 1) { select.value = stations[idx + 1][0]; showOld(); }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    sqlBox.select();
+    try { document.execCommand('copy'); alert("Copy ho gaya. MySQL Shell mein Shift+Insert se paste karo."); }
+    catch (err) { alert("Copy nahi hua. Text select hai, Ctrl+C dabao."); }
+  });
+</script>
+</body>
+</html>

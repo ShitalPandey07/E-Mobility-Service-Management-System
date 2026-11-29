@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Charging Slot - E-Mobility</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+
+    <style>
+        body { background: #f1f5f9; }
+        .book-hero {
+            background: linear-gradient(135deg, #060b16 0%, #0f1b3d 55%, #1d4ed8 140%);
+            color: #fff; padding: 56px 0 100px; text-align: center; position: relative; overflow: hidden;
+        }
+        .book-hero::before { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
+            background: rgba(59,130,246,0.16); top: -140px; right: -80px; }
+        .book-hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+            background: rgba(59,130,246,0.12); bottom: -90px; left: -60px; }
+        .book-hero .container { position: relative; z-index: 1; }
+        .book-hero .tag { display: inline-block; background: rgba(96,165,250,0.18); color: #93c5fd;
+            padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+        .book-hero h1 { font-weight: 800; margin: 14px 0 10px; }
+        .book-hero p { color: #bfd2f5; margin: 0; }
+
+        .book-wrap { margin-top: -64px; position: relative; z-index: 2; padding-bottom: 50px; }
+        .book-wrap .card { border: 0; border-radius: 20px; box-shadow: 0 10px 30px rgba(15,23,42,0.10) !important; }
+        .book-wrap h4, .book-wrap h5 { font-weight: 800; color: #0f1b3d; }
+        .book-wrap .form-label { font-weight: 600; font-size: 14px; color: #344054; }
+        .book-wrap .form-control, .book-wrap .form-select {
+            border-radius: 12px; padding: 11px 14px; border: 1.5px solid #d0d5dd;
+        }
+        .book-wrap .form-control:focus, .book-wrap .form-select:focus {
+            border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+        }
+        .step-badge { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center;
+            justify-content: center; background: #2563eb; color: #fff; font-size: 13px; font-weight: 700; margin-right: 8px; }
+        .btn-confirm {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 0; border-radius: 999px;
+            padding: 13px; font-weight: 700; font-size: 16px; color: #fff;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.35);
+        }
+        .btn-confirm:hover { color: #fff; transform: translateY(-1px); }
+        .btn-confirm:disabled { opacity: .7; }
+
+        .summary-row { display: flex; justify-content: space-between; padding: 10px 0;
+            border-bottom: 1px dashed #e4e7ec; margin: 0; font-size: 14px; }
+        .summary-row strong { color: #0f1b3d; text-align: right; }
+        .amount-box { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 14px;
+            padding: 14px 16px; margin-top: 16px; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; color: #1e3a8a; }
+        .amount-box strong { font-size: 22px; }
+        .info-list { list-style: none; padding: 0; margin: 0; }
+        .info-list li { padding: 7px 0 7px 28px; position: relative; color: #475467; font-size: 14px; }
+        .info-list li::before { content: "✔"; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="Index.html">E-Mobility</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Stations.html">Charging Stations</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="Booking.html">Booking</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+                        <li class="nav-item" id="nav-login"><a class="nav-link" href="Login.html">Login</a></li>
+                        <li class="nav-item" id="nav-signup"><a class="nav-link" href="Register.html">Sign Up</a></li>
+                        <li class="nav-item" id="nav-dashboard" style="display:none;"><a class="nav-link"
+                                href="Dashboard.html">Dashboard</a></li>
+                        <li class="nav-item" id="nav-logout" style="display:none;"><a class="nav-link" href="#"
+                                id="logout-link">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Page Heading -->
+        <section class="book-hero">
+            <div class="container">
+                <span class="tag">RESERVE YOUR SLOT</span>
+                <h1>⚡ Book a Charging Slot</h1>
+                <p>
+                    Select your vehicle, charging station, date and preferred time slot.
+                </p>
+            </div>
+        </section>
+
+        <section class="book-wrap">
+            <div class="container">
+
+                <div id="login-warning" class="alert alert-warning text-center" style="display: none;">
+                    <span id="login-warning-text">Please <a href="Login.html">login</a> first to book a charging slot.</span>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Booking Form -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+
+                                <h4 class="mb-4">📝 Booking Details</h4>
+
+                                <form id="booking-form">
+
+                                    <div class="mb-3">
+                                        <label for="station" class="form-label"><span class="step-badge">1</span>Select Charging Station</label>
+                                        <select id="station" name="station_id" class="form-select" required>
+                                            <option value="">Loading stations...</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="vehicle" class="form-label"><span class="step-badge">2</span>Select Vehicle</label>
+                                        <select id="vehicle" name="vehicle_id" class="form-select" required>
+                                            <option value="">Loading your vehicles...</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="booking-date" class="form-label"><span class="step-badge">3</span>Select Date</label>
+                                        <input type="date" id="booking-date" name="booking_date" class="form-control"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="time-slot" class="form-label"><span class="step-badge">4</span>Select Time Slot</label>
+                                        <select id="time-slot" name="booking_time" class="form-select" required>
+                                            <option value="">Select Time Slot</option>
+                                            <option value="09:00 AM">09:00 AM - 10:00 AM</option>
+                                            <option value="10:00 AM">10:00 AM - 11:00 AM</option>
+                                            <option value="11:00 AM">11:00 AM - 12:00 PM</option>
+                                            <option value="12:00 PM">12:00 PM - 01:00 PM</option>
+                                            <option value="02:00 PM">02:00 PM - 03:00 PM</option>
+                                            <option value="03:00 PM">03:00 PM - 04:00 PM</option>
+                                            <option value="04:00 PM">04:00 PM - 05:00 PM</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" id="confirm-btn" class="btn btn-confirm">Confirm Booking</button>
+                                    </div>
+
+                                </form>
+
+                                <p id="booking-result" class="text-center mt-3 mb-0"></p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+
+                                <h4 class="mb-4">🧾 Booking Summary</h4>
+
+                                <p class="summary-row">
+                                    <span class="text-muted">Charging Station:</span>
+                                    <strong id="summary-station">Not Selected</strong>
+                                </p>
+                                <p class="summary-row">
+                                    <span class="text-muted">Vehicle:</span>
+                                    <strong id="summary-vehicle">Not Selected</strong>
+                                </p>
+                                <p class="summary-row">
+                                    <span class="text-muted">Date:</span>
+                                    <strong id="summary-date">Not Selected</strong>
+                                </p>
+                                <p class="summary-row">
+                                    <span class="text-muted">Time:</span>
+                                    <strong id="summary-time">Not Selected</strong>
+                                </p>
+                                <div class="amount-box">
+                                    <span>Estimated Amount</span>
+                                    <strong>₹200.00</strong>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm mt-4">
+                            <div class="card-body p-4">
+                                <h5 class="mb-3">ℹ️ Booking Information</h5>
+                                <ul class="info-list">
+                                    <li>Please select an available charging station.</li>
+                                    <li>Select the vehicle you want to charge.</li>
+                                    <li>Choose a suitable date and time slot.</li>
+                                    <li>Check your booking details before confirmation.</li>
+                                    <li>Payment will be completed after booking confirmation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3>E-Mobility</h3>
+                    <p>E-Mobility Service Management System</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <a href="Index.html">Home</a>
+                    <a href="About.html">About Us</a>
+                    <a href="Stations.html">Charging Stations</a>
+                    <a href="Booking.html">Booking</a>
+                    <a href="Contact.html">Contact</a>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@emobility.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <hr>
+            <p class="copyright">© 2026 E-Mobility Service Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Stops station/vehicle names from being treated as HTML
+        function escapeHTML(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Restrict the date picker so it never lets the user open past dates
+        var bookingDateInput = document.getElementById('booking-date');
+        var todayForMin = new Date().toISOString().split('T')[0];
+        bookingDateInput.setAttribute('min', todayForMin);
+
+        // Load real stations into dropdown
+        fetch('http://127.0.0.1:5000/api/stations')
+            .then(function (response) { return response.json(); })
+            .then(function (stations) {
+                var select = document.getElementById('station');
+                select.innerHTML = '<option value="">Select Station</option>';
+                for (var i = 0; i < stations.length; i++) {
+                    select.innerHTML += '<option value="' + stations[i].station_id + '">' + escapeHTML(stations[i].station_name) + '</option>';
+                }
+            });
+
+        // Load logged-in user's real vehicles into dropdown
+        fetch('http://127.0.0.1:5000/api/my-vehicles', { credentials: 'include' })
+            .then(function (response) { return response.json(); })
+            .then(function (vehicles) {
+                var select = document.getElementById('vehicle');
+
+                if (!Array.isArray(vehicles) || vehicles.length === 0) {
+                    select.innerHTML = '<option value="">No vehicles found</option>';
+                    // Tell the user the exact reason: not logged in, or no vehicle added yet
+                    fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+                        .then(function (response) { return response.text(); })
+                        .then(function (text) {
+                            if (text.indexOf('Logged in as') !== -1) {
+                                document.getElementById('login-warning-text').innerHTML =
+                                    'You have no vehicle yet. Please add one from your <a href="Dashboard.html">Dashboard</a> first.';
+                            }
+                            document.getElementById('login-warning').style.display = 'block';
+                        });
+                    return;
+                }
+
+                select.innerHTML = '<option value="">Select Vehicle</option>';
+                for (var i = 0; i < vehicles.length; i++) {
+                    select.innerHTML += '<option value="' + vehicles[i].vehicle_id + '">' + escapeHTML(vehicles[i].vehicle_name) + '</option>';
+                }
+            });
+
+        // Live update the Booking Summary as the user fills the form
+        document.getElementById('station').addEventListener('change', function () {
+            document.getElementById('summary-station').textContent = this.options[this.selectedIndex].text;
+        });
+        document.getElementById('vehicle').addEventListener('change', function () {
+            document.getElementById('summary-vehicle').textContent = this.options[this.selectedIndex].text;
+        });
+        document.getElementById('booking-date').addEventListener('change', function () {
+            document.getElementById('summary-date').textContent = this.value;
+        });
+        document.getElementById('time-slot').addEventListener('change', function () {
+            document.getElementById('summary-time').textContent = this.options[this.selectedIndex].text;
+        });
+
+        // Submit the booking to the same backend route used elsewhere
+        document.getElementById('booking-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var bookingDate = document.getElementById('booking-date').value;
+            var today = new Date().toISOString().split('T')[0];
+            if (bookingDate < today) {
+                alert('Please select today\'s date or a future date.');
+                return;
+            }
+
+            var formData = new FormData(this);
+            var confirmButton = document.getElementById('confirm-btn');
+            confirmButton.disabled = true;
+            confirmButton.textContent = 'Booking...';
+
+            fetch('http://127.0.0.1:5000/book-slot', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            })
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    var resultBox = document.getElementById('booking-result');
+                    resultBox.textContent = data.message;
+                    resultBox.style.color = data.booking_id ? 'green' : 'red';
+                    confirmButton.disabled = false;
+                    confirmButton.textContent = 'Confirm Booking';
+
+                    if (data.booking_id) {
+                        setTimeout(function () {
+                            window.location.href = 'Payment.html?booking_id=' + data.booking_id;
+                        }, 1000);
+                    }
+                })
+                .catch(function () {
+                    document.getElementById('booking-result').textContent = 'Could not connect to the server. Please try again.';
+                    document.getElementById('booking-result').style.color = 'red';
+                    confirmButton.disabled = false;
+                    confirmButton.textContent = 'Confirm Booking';
+                });
+        });
+    </script>
+
+    <script>
+        fetch('http://127.0.0.1:5000/whoami', { credentials: 'include' })
+            .then(function (response) { return response.text(); })
+            .then(function (text) {
+                var isLoggedIn = text.indexOf('Logged in as') !== -1;
+                document.getElementById('nav-login').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-signup').style.display = isLoggedIn ? 'none' : '';
+                document.getElementById('nav-dashboard').style.display = isLoggedIn ? '' : 'none';
+                document.getElementById('nav-logout').style.display = isLoggedIn ? '' : 'none';
+            });
+        var logoutLink = document.getElementById('logout-link');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                fetch('http://127.0.0.1:5000/logout', { credentials: 'include' })
+                    .then(function () { window.location.href = 'Login.html'; });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
